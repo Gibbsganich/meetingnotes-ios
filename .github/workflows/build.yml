@@ -46,6 +46,7 @@ jobs:
         run: |
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/PdfNotes.app Payload/
+          echo "Inhalt des App-Pakets:"; ls Payload/PdfNotes.app
           zip -qry MeetingNotes.ipa Payload
 
       - name: IPA bereitstellen
