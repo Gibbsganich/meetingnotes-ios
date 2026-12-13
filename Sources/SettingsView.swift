@@ -1,10 +1,15 @@
 import SwiftUI
+import UIKit
 import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @Bindable var Prefs: AppSettings
     @Environment(NoteStore.self) private var Store
     @Environment(\.dismiss) private var Dismiss
+    @State private var LinkCopied = false
+
+    /// Beispieladresse im Hinweis unter „Cloud“; Antippen kopiert sie in die Zwischenablage.
+    private static let ExampleLink = "https://cloud.de/remote.php/dav/files/Name/Ordner"
 
     @State private var ShowImporter = false
     @State private var ErrorMessage: String?
@@ -80,15 +85,15 @@ struct SettingsView: View {
                         SecureField("App-Passwort", text: $Prefs.NextcloudPassword)
                     }
                 } header: {
-                    Text("Nextcloud")
+                    Text("Cloud")
                 } footer: {
-                    Text(Prefs.NextcloudMode == .Share
-                         ? "Ordner in Nextcloud per Link freigeben mit der Berechtigung „Dateiablage (nur Hochladen)“."
-                         : "Vollständige WebDAV-Adresse des Zielordners, z. B. https://cloud.kanzlei.de/remote.php/dav/files/Name/Ordner. App-Passwort unter Nextcloud → Persönliche Einstellungen → Sicherheit erzeugen.")
+                    CloudFooter
                 }
 
                 Section {
                     LabeledContent("Version", value: AppInfo.Version)
+                    Text("© 2026 Bernd Schieferdecker")
+                        .foregroundStyle(.secondary)
                 } footer: {
                     Text("Notizen werden nur auf diesem iPad gespeichert. Passwörter liegen im Schlüsselbund.")
                 }
@@ -119,6 +124,22 @@ struct SettingsView: View {
             } message: {
                 Text(ErrorMessage ?? "")
             }
+        }
+    }
+
+    /// Hinweis unter dem Abschnitt „Cloud“. Der Beispiel-Link öffnet keinen Browser, sondern wird kopiert.
+    @ViewBuilder
+    private var CloudFooter: some View {
+        if Prefs.NextcloudMode == .Share {
+            Text("Ordner in Nextcloud per Link freigeben mit der Berechtigung „Dateiablage (nur Hochladen)“.")
+        } else {
+            let Copied = LinkCopied ? " (kopiert)" : ""
+            Text(LocalizedStringKey("Vollständige WebDAV-Adresse des Zielordners, z. B. [\(Self.ExampleLink)](\(Self.ExampleLink))\(Copied). App-Passwort unter Nextcloud so erzeugen: Persönliche Einstellungen → Sicherheit."))
+                .environment(\.openURL, OpenURLAction { Url in
+                    UIPasteboard.general.string = Url.absoluteString
+                    LinkCopied = true
+                    return .handled
+                })
         }
     }
 }
