@@ -79,6 +79,7 @@ Anzeige in der App: auf der Startseite unten und in den Einstellungen.
 
 | Version | Änderungen |
 |---|---|
+| 1.2.4 | Bundle-ID `com.gibbsganich.meetingnotes` (Repository heißt jetzt meetingnotes-ios) |
 | 1.2.3 | Datenschutz-Manifest für App Store/TestFlight, Datenschutzerklärung (DATENSCHUTZ.md) |
 | 1.2.2 | App-Name auf dem Home-Bildschirm: „MeetingNotes“ (statt „Notizen“) |
 | 1.2.1 | E-Mail-Betreff wie in der Diktat-App: Akte, Notizart, Datum |
@@ -126,6 +127,6 @@ Benötigte Secrets (Settings → Secrets and variables → Actions):
 `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (Inhalt der .p8-Datei).
 
 Datenschutzerklärung: [DATENSCHUTZ.md](DATENSCHUTZ.md) – als Adresse in App Store Connect eintragen:
-https://github.com/Gibbsganich/pdfnotes-ios/blob/main/DATENSCHUTZ.md
+https://github.com/Gibbsganich/meetingnotes-ios/blob/main/DATENSCHUTZ.md
 
 TestFlight-Builds laufen nach 90 Tagen ab: spätestens alle zwei bis drei Monate den Workflow erneut starten.
