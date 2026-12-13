@@ -79,6 +79,7 @@ Anzeige in der App: auf der Startseite unten und in den Einstellungen.
 
 | Version | Änderungen |
 |---|---|
+| 1.2.6 | Einstellungen: Beispiel-Link unter „Cloud“ nicht mehr doppelt; „In der Cloud gespeichert“ statt „Nextcloud“ |
 | 1.2.5 | Einstellungen: Abschnitt „Cloud“ mit kopierbarem Beispiel-Link, Copyright-Zeile |
 | 1.2.4 | Bundle-ID `com.gibbsganich.meetingnotes` (Repository heißt jetzt meetingnotes-ios) |
 | 1.2.3 | Datenschutz-Manifest für App Store/TestFlight, Datenschutzerklärung (DATENSCHUTZ.md) |

@@ -136,7 +136,7 @@ struct ContentView: View {
                     ProgressView()
                         .frame(width: 44)
                 } else {
-                    BarButton(Title: "Nextcloud", ShowTitle: false, Symbol: "icloud.and.arrow.up", Action: UploadToNextcloud)
+                    BarButton(Title: "Cloud", ShowTitle: false, Symbol: "icloud.and.arrow.up", Action: UploadToNextcloud)
                 }
                 BarButton(Title: "Teilen", ShowTitle: false, Symbol: "square.and.arrow.up", Action: ShareNote)
             }
@@ -408,7 +408,7 @@ struct ContentView: View {
                 Document.MarkUploaded()
                 // Nur schließen, wenn während des Uploads nicht zu einer anderen Notiz gewechselt wurde
                 if Current?.Info.Id == Document.Info.Id { CloseNote() }
-                ShowMessage("Nextcloud", "Hochgeladen: \(FileName)")
+                ShowMessage("Cloud", "In der Cloud gespeichert: \(FileName)")
             } catch {
                 ShowMessage("Upload fehlgeschlagen", error.localizedDescription)
             }
