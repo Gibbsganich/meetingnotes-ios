@@ -4,10 +4,10 @@ Stand: 13. Dezember 2026
 
 ## 1. Verantwortlicher
 
-Dr. Bernd Schieferdecker
-c/o Dolde Mayen & Partner Rechtsanwälte
-Heilbronner Straße 41
-70191 Stuttgart
+Dr. Bernd Schieferdecker  
+c/o Dolde Mayen & Partner Rechtsanwälte  
+Heilbronner Straße 41  
+70191 Stuttgart  
 E-Mail: bs69@outlook.com
 
 ## 2. Grundsatz
