@@ -79,6 +79,7 @@ Anzeige in der App: auf der Startseite unten und in den Einstellungen.
 
 | Version | Änderungen |
 |---|---|
+| 1.2.8 | Neues App-Icon im Stil von Dictate (gleiches Blau, Dokument und Stift reduziert) |
 | 1.2.7 | Gebaut mit Xcode 27 / iOS-27-SDK (GitHub-Runner „xcode-27“) |
 | 1.2.6 | Einstellungen: Beispiel-Link unter „Cloud“ nicht mehr doppelt; „In der Cloud gespeichert“ statt „Nextcloud“ |
 | 1.2.5 | Einstellungen: Abschnitt „Cloud“ mit kopierbarem Beispiel-Link, Copyright-Zeile |
