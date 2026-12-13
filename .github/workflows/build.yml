@@ -47,13 +47,13 @@ jobs:
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/PdfNotes.app Payload/
           echo "Inhalt des App-Pakets:"; ls Payload/PdfNotes.app
-          zip -qry MeetingNotes.ipa Payload
+          zip -qry MeetingNote.ipa Payload
 
       - name: IPA bereitstellen
         uses: actions/upload-artifact@v7
         with:
-          name: MeetingNotes-ipa
-          path: MeetingNotes.ipa
+          name: MeetingNote-ipa
+          path: MeetingNote.ipa
           retention-days: 30
 
       - name: Protokoll bereitstellen

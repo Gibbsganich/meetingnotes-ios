@@ -1,4 +1,4 @@
-# MeetingNotes – iPad-App für handschriftliche PDF-Notizen
+# MeetingNote – iPad-App für handschriftliche PDF-Notizen
 
 Neue Notizen entstehen als Kopie einer hinterlegten PDF-Vorlage (z. B. Formular für Telefon- oder
 Besprechungsnotizen) und werden mit dem Apple Pencil ausgefüllt. Jede Änderung wird automatisch gespeichert.
@@ -30,10 +30,10 @@ Das Feld oben filtert nach Titel, Akte oder Datum; der Stern daneben zeigt nur F
 Die Breite der Notizliste lässt sich durch Ziehen an der Trennlinie zwischen Notizliste und PDF ändern.
 
 **PDF aus einer anderen App übernehmen:** In Mail, Outlook, Dateien, Safari usw. ein PDF über **Teilen** an
-„MeetingNotes“ senden (ggf. in der App-Zeile nach rechts wischen oder unter „Mehr“ suchen). Das PDF wird als neue Notiz
+„MeetingNote“ senden (ggf. in der App-Zeile nach rechts wischen oder unter „Mehr“ suchen). Das PDF wird als neue Notiz
 angelegt, erscheint in der Notizliste und wird sofort geöffnet. Der Dateiname wird zum Titel.
 
-**Bild übernehmen:** Ebenso lassen sich Bilder (JPEG, PNG, HEIC …) an „MeetingNotes“ teilen. Die App erstellt daraus
+**Bild übernehmen:** Ebenso lassen sich Bilder (JPEG, PNG, HEIC …) an „MeetingNote“ teilen. Die App erstellt daraus
 eine A4-Seite – Hochformat bei hochformatigen, Querformat bei querformatigen Bildern –, passt das Bild mit kleinem
 Rand ein und öffnet die neue Notiz. Fotos aus der Fotos-App lassen sich außerdem über **Neu → Foto aus der Mediathek**
 übernehmen.
@@ -79,6 +79,7 @@ Anzeige in der App: auf der Startseite unten und in den Einstellungen.
 
 | Version | Änderungen |
 |---|---|
+| 1.2.10 | App heißt jetzt „MeetingNote“ (wie in App Store Connect) |
 | 1.2.9 | Textmarkierung: kräftiges, deckendes Gelb hinter dem Text; Beginn am Wortanfang; überlappende Markierungen werden zusammengefasst |
 | 1.2.8 | Neues App-Icon im Stil von Dictate (gleiches Blau, Dokument und Stift reduziert) |
 | 1.2.7 | Gebaut mit Xcode 27 / iOS-27-SDK (GitHub-Runner „xcode-27“) |
@@ -95,15 +96,15 @@ Anzeige in der App: auf der Startseite unten und in den Einstellungen.
 ## App bauen
 
 Bei jeder Änderung auf `main` baut GitHub Actions die App automatisch (Workflow „App bauen“).
-Ergebnis ist eine unsignierte Datei `MeetingNotes.ipa`.
+Ergebnis ist eine unsignierte Datei `MeetingNote.ipa`.
 
 **Herunterladen:** Repository → **Actions** → oberster grüner Lauf „App bauen“ → unten unter
-**Artifacts** auf **MeetingNotes-ipa** klicken. Es wird eine ZIP-Datei geladen, darin liegt `MeetingNotes.ipa`.
+**Artifacts** auf **MeetingNote-ipa** klicken. Es wird eine ZIP-Datei geladen, darin liegt `MeetingNote.ipa`.
 
 ## Installation mit Sideloadly (kostenlose Apple-ID)
 
 1. iPad per USB anschließen und „Diesem Computer vertrauen“ bestätigen.
-2. Sideloadly starten, `MeetingNotes.ipa` in das Fenster ziehen.
+2. Sideloadly starten, `MeetingNote.ipa` in das Fenster ziehen.
 3. Apple-ID eintragen und **Start** klicken, dann das Passwort eingeben.
 4. Auf dem iPad: **Einstellungen → Allgemein → VPN und Geräteverwaltung** → Apple-ID antippen → **Vertrauen**.
 5. Falls verlangt: **Einstellungen → Datenschutz & Sicherheit → Entwicklermodus** einschalten und neu starten.

@@ -1,4 +1,4 @@
-# Datenschutzerklärung für die App „MeetingNotes“
+# Datenschutzerklärung für die App „MeetingNote“
 
 Stand: 13. Dezember 2026
 
@@ -12,7 +12,7 @@ E-Mail: bs69@outlook.com
 
 ## 2. Grundsatz
 
-MeetingNotes ist eine App für das iPad, mit der handschriftliche Notizen auf PDF-Dokumenten erstellt werden.
+MeetingNote ist eine App für das iPad, mit der handschriftliche Notizen auf PDF-Dokumenten erstellt werden.
 Die App ist so gebaut, dass der Anbieter **keine personenbezogenen Daten** der Nutzer erhält:
 
 - Es gibt keine Server des Anbieters, kein Benutzerkonto und keine Registrierung.
@@ -55,7 +55,7 @@ vollständig auf dem Gerät. Es werden keine Daten an den Anbieter oder an Dritt
 **Fotos:** Bei „Foto aus der Mediathek“ erhält die App über die Fotoauswahl von iOS nur das vom Nutzer ausgewählte
 Foto, keinen Zugriff auf die übrige Mediathek.
 
-**Übernahme von Dateien:** PDF-Dokumente und Bilder, die der Nutzer aus anderen Apps an MeetingNotes teilt, werden
+**Übernahme von Dateien:** PDF-Dokumente und Bilder, die der Nutzer aus anderen Apps an MeetingNote teilt, werden
 nur lokal als neue Notiz gespeichert.
 
 ## 6. Bereitstellung über Apple (App Store und TestFlight)
