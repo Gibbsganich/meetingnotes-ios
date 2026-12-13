@@ -337,6 +337,7 @@ final class NoteDocument {
             }
         }
         Drawings = Loaded
+        MarkerAnnotation.ConvertHighlights(in: Document)
     }
 
     /// Angezeigte Seitengröße (sichtbarer Bereich, Drehung berücksichtigt – wichtig für geteilte Scans).

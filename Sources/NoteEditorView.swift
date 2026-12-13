@@ -175,9 +175,13 @@ struct NoteEditorView: UIViewRepresentable {
             let Location = Gesture.location(in: View)
             switch Gesture.state {
             case .began:
-                guard let Page = View.page(for: Location, nearest: true) else { return }
+                // Die Geste wird erst nach einigen Punkten Bewegung erkannt: den echten Startpunkt
+                // (wo der Pencil aufgesetzt wurde) aus der bisherigen Verschiebung zurückrechnen
+                let Moved = Gesture.translation(in: View)
+                let Origin = CGPoint(x: Location.x - Moved.x, y: Location.y - Moved.y)
+                guard let Page = View.page(for: Origin, nearest: true) else { return }
                 StartPage = Page
-                StartPoint = View.convert(Location, to: Page)
+                StartPoint = View.convert(Origin, to: Page)
                 PreviewAnnotations = []
             case .changed, .ended:
                 guard let Page = StartPage else { return }
@@ -198,8 +202,11 @@ struct NoteEditorView: UIViewRepresentable {
         private func UpdatePreview(Page: PDFPage, To EndPoint: CGPoint) {
             for Annotation in PreviewAnnotations { Page.removeAnnotation(Annotation) }
             PreviewAnnotations = []
-            guard let Selection = Page.selection(from: StartPoint, to: EndPoint),
-                  let Text = Selection.string,
+            guard let Selection = Page.selection(from: StartPoint, to: EndPoint) else { return }
+            // Auf ganze Wörter erweitern, damit die Markierung am Wortanfang beginnt und am Wortende endet
+            if let StartWord = Page.selectionForWord(at: StartPoint) { Selection.add(StartWord) }
+            if let EndWord = Page.selectionForWord(at: EndPoint) { Selection.add(EndWord) }
+            guard let Text = Selection.string,
                   !Text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
             for Line in Selection.selectionsByLine() {
                 let Bounds = Line.bounds(for: Page)
@@ -212,6 +219,9 @@ struct NoteEditorView: UIViewRepresentable {
 
         private func FinishHighlight() {
             let Added = !PreviewAnnotations.isEmpty
+            if let Page = StartPage {
+                for Annotation in PreviewAnnotations { MergeWithNeighbours(Annotation, On: Page) }
+            }
             PreviewAnnotations = []
             StartPage = nil
             if Added {
@@ -220,6 +230,28 @@ struct NoteEditorView: UIViewRepresentable {
             } else {
                 OnHighlightFeedback?("Hier wurde kein Text gefunden (z. B. Scan, Foto oder Handschrift). Dafür den Marker aus der Stiftauswahl verwenden.")
             }
+        }
+
+        /// Fasst eine neue Markierung mit überlappenden Markierungen derselben Zeile zu einer zusammen.
+        private func MergeWithNeighbours(_ Annotation: PDFAnnotation, On Page: PDFPage) {
+            var Rect = Annotation.bounds
+            let Neighbours = Page.annotations.filter {
+                $0 !== Annotation && Coordinator.IsHighlight($0) && Coordinator.SameLine($0.bounds, Rect)
+            }
+            guard !Neighbours.isEmpty else { return }
+            for Neighbour in Neighbours {
+                Rect = Rect.union(Neighbour.bounds)
+                Page.removeAnnotation(Neighbour)
+            }
+            Page.removeAnnotation(Annotation)
+            Page.addAnnotation(MarkerAnnotation.Make(Rect))
+        }
+
+        /// Liegen zwei Rechtecke auf derselben Textzeile und berühren oder überlappen sie sich?
+        static func SameLine(_ First: CGRect, _ Second: CGRect) -> Bool {
+            let Overlap = min(First.maxY, Second.maxY) - max(First.minY, Second.minY)
+            guard Overlap >= 0.5 * min(First.height, Second.height) else { return false }
+            return First.minX <= Second.maxX + 3 && Second.minX <= First.maxX + 3
         }
 
         /// Tippen mit dem Pencil auf eine Markierung entfernt sie.
@@ -237,18 +269,7 @@ struct NoteEditorView: UIViewRepresentable {
         }
 
         static func MakeHighlight(_ Bounds: CGRect) -> PDFAnnotation {
-            let Annotation = PDFAnnotation(bounds: Bounds, forType: .highlight, withProperties: nil)
-            Annotation.color = UIColor(red: 1, green: 0.88, blue: 0, alpha: 0.5)
-            let Width = Bounds.width
-            let Height = Bounds.height
-            // Eckpunkte relativ zur Annotation: oben links, oben rechts, unten links, unten rechts
-            Annotation.quadrilateralPoints = [
-                NSValue(cgPoint: CGPoint(x: 0, y: Height)),
-                NSValue(cgPoint: CGPoint(x: Width, y: Height)),
-                NSValue(cgPoint: CGPoint(x: 0, y: 0)),
-                NSValue(cgPoint: CGPoint(x: Width, y: 0))
-            ]
-            return Annotation
+            MarkerAnnotation.Make(Bounds)
         }
 
         static func IsHighlight(_ Annotation: PDFAnnotation) -> Bool {
@@ -335,5 +356,47 @@ final class PageCanvasView: PKCanvasView {
     var PageDrawing: PKDrawing {
         guard IsReady, Factor > 0 else { return InitialDrawing }
         return drawing.transformed(using: CGAffineTransform(scaleX: 1 / Factor, y: 1 / Factor))
+    }
+}
+
+/// Gelbe Textmarkierung: kräftiges, deckendes Gelb, das wie ein Textmarker *hinter* dem Text liegt
+/// (Mischmodus „Multiplizieren“: weißer Grund wird gelb, schwarze Schrift bleibt schwarz).
+/// Mehrfaches Überstreichen ändert die Farbe daher nicht.
+final class MarkerAnnotation: PDFAnnotation {
+    static let Yellow = UIColor(red: 1.0, green: 0.9, blue: 0.0, alpha: 1.0)
+
+    static func Make(_ Bounds: CGRect) -> MarkerAnnotation {
+        let Annotation = MarkerAnnotation(bounds: Bounds, forType: .highlight, withProperties: nil)
+        Annotation.color = Yellow
+        let Width = Bounds.width
+        let Height = Bounds.height
+        // Eckpunkte relativ zur Annotation (für andere PDF-Programme): oben links, oben rechts, unten links, unten rechts
+        Annotation.quadrilateralPoints = [
+            NSValue(cgPoint: CGPoint(x: 0, y: Height)),
+            NSValue(cgPoint: CGPoint(x: Width, y: Height)),
+            NSValue(cgPoint: CGPoint(x: 0, y: 0)),
+            NSValue(cgPoint: CGPoint(x: Width, y: 0))
+        ]
+        return Annotation
+    }
+
+    override func draw(with box: PDFDisplayBox, in context: CGContext) {
+        context.saveGState()
+        context.setBlendMode(.multiply)
+        context.setFillColor(MarkerAnnotation.Yellow.cgColor)
+        context.fill(bounds)
+        context.restoreGState()
+    }
+
+    /// Ersetzt beim Öffnen vorhandene Markierungen durch diese Darstellung.
+    static func ConvertHighlights(in Document: PDFDocument) {
+        for Index in 0..<Document.pageCount {
+            guard let Page = Document.page(at: Index) else { continue }
+            for Annotation in Page.annotations where !(Annotation is MarkerAnnotation) {
+                guard (Annotation.type ?? "").replacingOccurrences(of: "/", with: "") == "Highlight" else { continue }
+                Page.removeAnnotation(Annotation)
+                Page.addAnnotation(Make(Annotation.bounds))
+            }
+        }
     }
 }
