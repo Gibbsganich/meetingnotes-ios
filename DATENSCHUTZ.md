@@ -1,13 +1,14 @@
 # Datenschutzerklärung für die App „MeetingNotes“
 
-Stand: 12. Dezember 2026
+Stand: 13. Dezember 2026
 
 ## 1. Verantwortlicher
 
-[Vorname Nachname]
-[Straße Hausnummer]
-[PLZ Ort]
-E-Mail: [E-Mail-Adresse]
+Dr. Bernd Schieferdecker
+c/o Dolde Mayen & Partner Rechtsanwälte
+Heilbronner Straße 41
+70191 Stuttgart
+E-Mail: bs69@outlook.com
 
 ## 2. Grundsatz
 
