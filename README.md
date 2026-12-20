@@ -79,6 +79,7 @@ Anzeige in der App: auf der Startseite unten und in den Einstellungen.
 
 | Version | Änderungen |
 |---|---|
+| 1.3.0 | Gemeinsame, persönliche Aktenliste über iCloud (mit Dictate und künftigen Apps) |
 | 1.2.10 | App heißt jetzt „MeetingNote“ (wie in App Store Connect) |
 | 1.2.9 | Textmarkierung: kräftiges, deckendes Gelb hinter dem Text; Beginn am Wortanfang; überlappende Markierungen werden zusammengefasst |
 | 1.2.8 | Neues App-Icon im Stil von Dictate (gleiches Blau, Dokument und Stift reduziert) |
@@ -136,3 +137,11 @@ Datenschutzerklärung: [DATENSCHUTZ.md](DATENSCHUTZ.md) – als Adresse in App S
 https://github.com/Gibbsganich/meetingnotes-ios/blob/main/DATENSCHUTZ.md
 
 TestFlight-Builds laufen nach 90 Tagen ab: spätestens alle zwei bis drei Monate den Workflow erneut starten.
+
+## Gemeinsame Aktenliste (iCloud)
+
+Die zuletzt verwendeten Akten werden über iCloud mit den anderen eigenen Apps (MeetingNote, Dictate) und allen Geräten
+mit derselben Apple-ID abgeglichen. Technik: iCloud-Schlüssel-Wert-Speicher mit der gemeinsamen Kennung
+`<Team-ID>.com.gibbsganich.dictate` (Datei `App.entitlements`, Code in `Sources/CaseFileCloud.swift` – in allen Apps identisch).
+Funktioniert nur in Builds über TestFlight/App Store; in per Sideloadly installierten Builds bleibt die Liste lokal.
+Voraussetzung: Bei jeder App-ID ist unter developer.apple.com → Identifiers die Funktion **iCloud** aktiviert.

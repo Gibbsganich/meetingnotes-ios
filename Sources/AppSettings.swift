@@ -37,6 +37,8 @@ final class AppSettings {
     var SidebarWidth: Double { didSet { Store.set(SidebarWidth, forKey: "SidebarWidth") } }
     /// Zuletzt verwendete Akten, die neueste zuerst.
     var RecentCaseFiles: [String] { didSet { Store.set(RecentCaseFiles, forKey: "RecentCaseFiles") } }
+    /// Gemeinsame Aktenliste in iCloud (auch für die anderen eigenen Apps)
+    @ObservationIgnored private var CaseFiles: CaseFileCloud!
 
     init() {
         let Defaults = UserDefaults.standard
@@ -54,18 +56,22 @@ final class AppSettings {
         ShowNoteSidebar = Defaults.bool(forKey: "ShowNoteSidebar")
         SidebarWidth = Defaults.object(forKey: "SidebarWidth") as? Double ?? 270
         RecentCaseFiles = Defaults.stringArray(forKey: "RecentCaseFiles") ?? []
+        // Gemeinsame Aktenliste aus iCloud laden (übernimmt beim ersten Start die bisherige Liste)
+        CaseFiles = CaseFileCloud(Legacy: RecentCaseFiles)
+        RecentCaseFiles = CaseFiles.Names
+        CaseFiles.OnChange = { [weak self] Names in self?.RecentCaseFiles = Names }
     }
 
     /// Setzt eine Akte an den Anfang der Liste (neu oder zuletzt verwendet).
     func UseCaseFile(_ Name: String) {
         let Trimmed = Name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !Trimmed.isEmpty else { return }
-        var List = RecentCaseFiles.filter { $0.caseInsensitiveCompare(Trimmed) != .orderedSame }
-        List.insert(Trimmed, at: 0)
-        RecentCaseFiles = Array(List.prefix(200))
+        CaseFiles.Use(Trimmed)
+        RecentCaseFiles = CaseFiles.Names
     }
 
     func RemoveCaseFile(_ Name: String) {
-        RecentCaseFiles.removeAll { $0 == Name }
+        CaseFiles.Remove(Name)
+        RecentCaseFiles = CaseFiles.Names
     }
 }
